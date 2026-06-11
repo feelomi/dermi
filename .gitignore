@@ -1,0 +1,9 @@
+__pycache__/
+dermi-backend/.venv/
+
+*.db
+
+dermi-backend/.env
+!dermi-backend/.env.example
+
+.vscode/

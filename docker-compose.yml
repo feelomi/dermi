@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./dermi-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./dermi-backend/.env
+    environment:
+      - DATABASE_URL=sqlite:////app/db_data/dermi.db
+      - CORS_ORIGINS=["http://localhost","http://localhost:80","http://127.0.0.1:8000"]
+    volumes:
+      - dermi_db:/app/db_data
+
+  frontend:
+    build: ./dermi-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  dermi_db:
